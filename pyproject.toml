@@ -6,7 +6,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = []
 
 [dependency-groups]
-dev = ["pyspark==4.2.0", "pytest", "ruff"]
+dev = ["boto3", "pyspark==4.2.0", "pytest", "ruff"]
 dbt = ["dbt-databricks>=1.13,<1.14"]
 
 [tool.uv]
@@ -15,11 +15,11 @@ default-groups = ["dev", "dbt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "src/download"]
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests"]
+src = ["src", "src/download", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]

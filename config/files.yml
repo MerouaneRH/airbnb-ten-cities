@@ -1,0 +1,36 @@
+# The only files the project reads. The list is fixed by hand, from https://insideairbnb.com/get-the-data/
+# Inside Airbnb asks to download each file once, so nothing here is discovered or refreshed on its own.
+# To add a version: add its date, run `terraform apply`, start the workflow. Stored files are skipped.
+base_url: https://data.insideairbnb.com
+
+cities:
+  amsterdam:
+    folder: the-netherlands/north-holland/amsterdam
+    versions: ["2025-12-12", "2026-03-19", "2026-06-15", "2026-09-16"]
+  athens:
+    folder: greece/attica/athens
+    versions: ["2025-12-28", "2026-03-30", "2026-06-28", "2026-09-22"]
+  barcelona:
+    folder: spain/catalonia/barcelona
+    versions: ["2025-12-14", "2026-03-21", "2026-06-24", "2026-09-17"]
+  berlin:
+    folder: germany/be/berlin
+    versions: ["2025-12-27", "2026-03-28", "2026-06-26", "2026-09-19"]
+  lisbon:
+    folder: portugal/lisbon/lisbon
+    versions: ["2025-12-25", "2026-03-26", "2026-06-23", "2026-09-19"]
+  london:
+    folder: united-kingdom/england/london
+    versions: ["2025-12-13", "2026-03-21", "2026-06-19", "2026-09-17"]
+  madrid:
+    folder: spain/comunidad-de-madrid/madrid
+    versions: ["2025-12-14", "2026-03-24", "2026-06-20", "2026-09-17"]
+  new-york-city:
+    folder: united-states/ny/new-york-city
+    versions: ["2025-12-04", "2026-03-16", "2026-06-14", "2026-09-14"]
+  paris:
+    folder: france/ile-de-france/paris
+    versions: ["2025-12-13", "2026-03-21", "2026-06-16", "2026-09-16"]
+  rome:
+    folder: italy/lazio/rome
+    versions: ["2025-12-16", "2026-03-24", "2026-06-20", "2026-09-17"]

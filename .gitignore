@@ -12,6 +12,7 @@ data/
 *.tfvars
 # Terraform
 .terraform/
+infra/.build/
 *.tfstate
 *.tfstate.*
 *.tfplan
