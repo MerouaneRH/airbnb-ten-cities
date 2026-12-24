@@ -82,10 +82,13 @@ the source changes every three months.
 
 | Layer | Table | One row per |
 |---|---|---|
-| bronze | `bronze_listings`, `bronze_calendar` | source row, with city, version and file name |
+| bronze | the files of the volume | they never change and hold no personal data; copying 469 million raw rows to a table would only double the work |
 | silver | `silver_listing_version` | listing and version |
 | silver | `silver_calendar` | listing, version and night |
-| silver | `silver_version_quality` | city and version, with the completeness flag |
+| silver | `silver_open_nights_month` | listing, version and month |
+| silver | `silver_night_changes` | listing, version and month: nights closed or reopened since the previous usable version |
+| silver | `silver_rejects` | rejected source row, with its reasons |
+| silver | `silver_version_quality` | city and version: row counts, completeness |
 | gold | `dim_listing` | listing and period (type 2: host, licence, minimum stay, room type) |
 | gold | `dim_neighbourhood`, `dim_version` | neighbourhood, city version |
 | gold | `fct_host_version` | host and version, with the number of listings and the host group |
@@ -106,7 +109,7 @@ Work stops after each phase for approval.
 | 1. Exploration and plan | approved on 2026-12-24 |
 | 2. Connection test | done on 2026-12-24, see below |
 | 3. AWS with Terraform | done on 2026-12-25, see below |
-| 4. PySpark | Paris first, then ten cities; row counts equal the source files; March 2026 is flagged for Paris |
+| 4. PySpark | done on 2026-12-25, see below |
 | 5. dbt | tests pass, and the Paris shares are 16.6%, 18.1%, 18.8% and 18.4% |
 | 6. Public page | the page is online without AWS; README and interview questions are ready |
 
@@ -149,6 +152,43 @@ Amsterdam (-37%) and Rome (-19%).
 | New York City | 36,261 | 35,979 | 30,259 | 29,918 |
 | Paris | 82,045 | 38,075 | 77,679 | 77,149 |
 | Rome | 37,162 | 30,063 | 37,084 | 37,451 |
+
+### Phase 4 result
+
+The ten cities take 40 to 90 seconds each, one after the other. Every source row is in a table: 1,282,829
+listings and 468,737,865 nights, no reject. Running a city again changes nothing.
+
+Controls on Paris, computed separately with DuckDB from the original files: shares of large hosts,
+19,738,690 nights compared between June and September, 1,539,332 closed and 1,600,835 reopened. All equal.
+Our number of listings per host equals the one published by the source for all 1,282,829 rows.
+
+**Completeness.** A home seen before and after a version, but absent from it, was missed by the scrape.
+In June this concerns 0.5% to 1.8% of the homes. In March: Berlin 57.0%, Paris 54.3%, London 46.6%,
+Amsterdam 40.4%, Rome 18.5%, Athens 6.6%. These six versions are flagged `incomplete` (limit: 5%) and are not
+used to compare nights. The first and last versions cannot be checked this way: `not verifiable`.
+
+**Dormant homes.** In Paris, 54% of the homes missed in March were closed for the whole year in both
+December and June. A third of the September listings have no open night at all. The share of large hosts is
+therefore given twice: among all listings, and among those with at least one open night.
+
+**The answer of Paris is not the answer of the ten cities.** September 2026, *open* means at least one
+open night, nights are medians of active listings:
+
+| City | Large hosts, all listings | Large hosts, open listings | Open nights, large hosts | Open nights, single listing |
+|---|---|---|---|---|
+| Barcelona | 48.9% | 50.7% | 214 | 219 |
+| Madrid | 40.8% | 42.3% | 170 | 207 |
+| Athens | 38.9% | 39.3% | 317 | 267 |
+| Lisbon | 35.0% | 34.2% | 298 | 261 |
+| New York City | 27.0% | 31.8% | 271 | 223 |
+| London | 24.6% | 31.1% | 245 | 142 |
+| Paris | 18.4% | 24.5% | 274 | 85 |
+| Berlin | 15.7% | 20.9% | 309 | 98 |
+| Rome | 18.8% | 19.1% | 259 | 245 |
+| Amsterdam | 3.0% | 3.9% | 195 | 39 |
+
+**Known defect of the source.** In Paris in September, 788 listings have a calendar of 366 to 370 nights:
+two readings a few days apart were merged. For 737 of them the two source files disagree on the open nights.
 
 ## Risks
 
