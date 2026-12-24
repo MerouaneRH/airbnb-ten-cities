@@ -1,0 +1,38 @@
+name: build-silver
+
+on:
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: Cities to build, as a JSON list
+        required: true
+        default: '["paris"]'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: databricks
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.1"
+      - uses: databricks/setup-cli@2bf4520fd10723ed5a22eca62a8c8a63714a7ba9 # v1.21.0
+      - run: databricks bundle deploy
+      - name: Build the silver tables
+        env:
+          CITIES: ${{ inputs.cities }}
+        run: databricks bundle run build_silver -- --cities "$CITIES"

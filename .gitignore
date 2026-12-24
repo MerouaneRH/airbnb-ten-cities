@@ -1,7 +1,6 @@
 # Source files are never republished
 data/
 *.csv
-!tests/fixtures/*.csv
 *.gz
 *.parquet
 # Secrets and local settings
@@ -19,6 +18,7 @@ infra/.build/
 # Tools and caches
 .tools/
 .venv/
+dist/
 .databricks/
 .user.yml
 __pycache__/

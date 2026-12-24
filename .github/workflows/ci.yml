@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: No source data in the repository
         run: |
-          if git ls-files | grep -iE '\.(csv|gz|parquet|json|xlsx?)$' | grep -v '^tests/fixtures/'; then
+          if git ls-files | grep -iE '\.(csv|gz|parquet|json|xlsx?)$'; then
             echo "Source data must stay out of the repository"
             exit 1
           fi

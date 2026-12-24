@@ -5,6 +5,16 @@ description = "Who holds the Airbnb listings of ten large cities, and are their 
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
+[project.scripts]
+build-silver = "airbnb.build_silver:main"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/airbnb"]
+
 [dependency-groups]
 dev = ["boto3", "pyspark==4.2.0", "pytest", "ruff"]
 dbt = ["dbt-databricks>=1.13,<1.14"]

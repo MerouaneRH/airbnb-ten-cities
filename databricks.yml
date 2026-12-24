@@ -7,6 +7,12 @@ variables:
   schema:
     default: airbnb
 
+artifacts:
+  spark_package:
+    type: whl
+    build: uv build --wheel
+    dynamic_version: true # a new number at each deployment, otherwise the old package stays in cache
+
 resources:
   schemas:
     airbnb:
@@ -25,32 +31,41 @@ resources:
       volume_type: MANAGED
 
   jobs:
-    connection_test:
-      name: airbnb-connection-test
+    build_silver:
+      name: airbnb-build-silver
+      max_concurrent_runs: 1
+      parameters:
+        - name: cities
+          default: '["paris"]'
       tasks:
-        - task_key: read_landing_file
-          environment_key: default
-          spark_python_task:
-            python_file: ./src/jobs/connection_test.py
-            parameters:
-              - --path
-              - /Volumes/${var.catalog}/${var.schema}/landing/connection_test/listings_sample.csv
-              - --table
-              - ${var.catalog}.${var.schema}.connection_test_listings
+        - task_key: each_city
+          for_each_task:
+            inputs: "{{job.parameters.cities}}"
+            concurrency: 1 # the daily quota of Free Edition is not published
+            task:
+              task_key: one_city
+              environment_key: default
+              timeout_seconds: 3600
+              python_wheel_task:
+                package_name: airbnb_ten_cities
+                entry_point: build-silver
+                parameters:
+                  - --city
+                  - "{{input}}"
+                  - --schema
+                  - ${var.catalog}.${var.schema}
+                  - --root
+                  - /Volumes/${var.catalog}/${var.schema}/landing
       environments:
         - environment_key: default
           spec:
             environment_version: "5"
+            dependencies:
+              - ./dist/*.whl
 
 sync:
-  include:
-    - src/**
-  exclude:
-    - data/**
-    - infra/**
-    - dbt/**
-    - docs/**
-    - tests/**
+  paths:
+    - ./src/airbnb
 
 targets:
   main:
