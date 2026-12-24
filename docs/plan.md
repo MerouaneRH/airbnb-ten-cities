@@ -36,7 +36,7 @@ Measured on 2026-12-24 on the Paris files. The other nine cities are not measure
 | Listings per host published by the source | equal to our own count for every listing (June and September) | external control |
 | Nights open in the next 365 days, active listings, median | 274 for large hosts, 85 for single-listing hosts | answers question 2 for Paris |
 | Share held by large hosts, by neighbourhood | 35% in Bourse, 6% in Buttes-Chaumont | the city average hides the centre |
-| Calendar rows | 28.2 million for one version of Paris | about 440 million for ten cities and four versions (estimate) |
+| Calendar rows | 28.2 million for one version of Paris | 468.7 million for ten cities and four versions, counted when loading |
 
 An *active* listing received at least one review in the last 12 months. An unavailable night is either
 booked or blocked by the host: the source cannot tell, so the project never calls it a booking.
@@ -53,8 +53,9 @@ once, not to scrape the site and not to republish the data
   from there.
 - Raw files stay private. The repository and the public page hold aggregated results only, with the
   city, the date and a link to the source.
-- Host names, photos, profile links and free text are removed before storage in the cloud. The host id
-  is replaced by a salted hash.
+- Only a fixed list of columns is stored. Host names, photos, profile links, free text and coordinates
+  never reach the cloud. Host ids and registration numbers are replaced by a keyed pseudonym (HMAC):
+  ids are numbers, so a plain hash could be reversed by trying them all.
 
 ## Architecture
 
@@ -70,7 +71,7 @@ gold -> small exported file -> Streamlit
 | Step Functions and Lambda | one small job per file, with retries | a failed file restarts alone |
 | S3 | private storage, about 2 GB | |
 | GitHub Actions | tests, deployment, copy from S3 to Databricks | Databricks Free Edition has no confirmed access to a personal bucket; AWS access uses short-lived credentials, no stored key |
-| PySpark and Delta on Databricks | types, rejects, completeness, comparison of calendars night by night | about 440 million rows |
+| PySpark and Delta on Databricks | types, rejects, completeness, comparison of calendars night by night | 468.7 million rows |
 | dbt on Databricks | star schema, type 2 history, tests | |
 | Streamlit | public page | reads one small file, stays online without AWS |
 
@@ -104,7 +105,7 @@ Work stops after each phase for approval.
 |---|---|
 | 1. Exploration and plan | approved on 2026-12-24 |
 | 2. Connection test | done on 2026-12-24, see below |
-| 3. AWS with Terraform | the stack is destroyed and rebuilt once with a test file; then the 80 files are stored, and a second run downloads nothing |
+| 3. AWS with Terraform | done on 2026-12-25, see below |
 | 4. PySpark | Paris first, then ten cities; row counts equal the source files; March 2026 is flagged for Paris |
 | 5. dbt | tests pass, and the Paris shares are 16.6%, 18.1%, 18.8% and 18.4% |
 | 6. Public page | the page is online without AWS; README and interview questions are ready |
@@ -123,6 +124,32 @@ PySpark stored 4 rows and the 7 dbt checks passed.
 - One value with a raw line break became null without any error. Phase 4 counts every value lost
   during a conversion and rejects the row.
 
+### Phase 3 result
+
+- The 80 files were stored in 46 seconds: 1,282,829 listing rows and 468,737,865 nights, 1.2 GB.
+  Six Paris files came from the Mac, 74 were downloaded once. A second run downloads nothing.
+- The whole stack was destroyed in 30 seconds and rebuilt in 39, before any real file was loaded.
+- The load used 0.1% of the monthly free allowance of Lambda.
+- The secret behind the pseudonyms is generated during `terraform apply` and never written to the state.
+  It must not be renewed: hosts could no longer be followed from one version to the next.
+- The Terraform state stays on the Mac. A team would keep it in a shared, locked S3 backend.
+
+Listings per version. March 2026 is far below June in Berlin (-54%), Paris (-51%), London (-42%),
+Amsterdam (-37%) and Rome (-19%).
+
+| City | Dec 2025 | Mar 2026 | Jun 2026 | Sep 2026 |
+|---|---|---|---|---|
+| Amsterdam | 10,835 | 6,503 | 10,369 | 10,612 |
+| Athens | 14,842 | 13,304 | 14,337 | 15,134 |
+| Barcelona | 18,177 | 16,107 | 15,293 | 15,236 |
+| Berlin | 14,470 | 5,856 | 12,776 | 12,376 |
+| Lisbon | 25,277 | 24,950 | 24,876 | 25,020 |
+| London | 95,688 | 53,639 | 92,638 | 91,954 |
+| Madrid | 24,616 | 23,002 | 22,708 | 23,109 |
+| New York City | 36,261 | 35,979 | 30,259 | 29,918 |
+| Paris | 82,045 | 38,075 | 77,679 | 77,149 |
+| Rome | 37,162 | 30,063 | 37,084 | 37,451 |
+
 ## Risks
 
 | Risk | Answer |
@@ -131,6 +158,6 @@ PySpark stored 4 rows and the 7 dbt checks passed.
 | GitHub Actions needs a stored secret for Databricks: signing in without one requires account admin rights, which Free Edition does not give | a separate service identity with limited rights and an expiry date, never the personal account |
 | The free AWS plan ends on 2027-04-24, then the account closes (97 USD of credits left on 2026-12-24) | the AWS phase comes first, the files are also kept in Databricks, the page does not need AWS |
 | The account runs at most 10 Lambda functions at once | the workflow starts 5 downloads at a time |
-| Other cities may have other gaps | completeness check on every version before any trend |
+| March 2026 is incomplete in at least five cities | completeness check on every city and version before any trend |
 | The threshold of 10 listings is a choice | results are also shown for 2 listings or more |
 | One company can use several accounts | the share of large hosts is a minimum |
