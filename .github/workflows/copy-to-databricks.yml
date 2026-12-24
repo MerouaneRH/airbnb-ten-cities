@@ -1,0 +1,53 @@
+name: copy-to-databricks
+
+# Databricks Free Edition cannot read a personal bucket, so the stored files are copied to a volume.
+# A file already in the volume is skipped.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # needed for the short-lived AWS credentials
+
+concurrency:
+  group: databricks
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      VOLUME: dbfs:/Volumes/workspace/airbnb/landing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: eu-west-3
+          mask-aws-account-id: true
+      - name: Read the files and their row counts from S3
+        env:
+          BUCKET: ${{ secrets.LANDING_BUCKET }}
+        run: |
+          mkdir -p copy
+          aws s3 sync "s3://${BUCKET}/landing" copy --only-show-errors
+          echo "kind,city,version,rows" > manifest.csv
+          (cd copy && find . -name '*.csv.gz' | sort) | while read -r path; do
+            key="landing/${path#./}"
+            rows=$(aws s3api head-object --bucket "$BUCKET" --key "$key" --query Metadata.rows --output text)
+            echo "$key,$rows" | sed -E 's#^landing/([a-z]+)/city=([a-z-]+)/version=([0-9-]+)/[^,]+,#\1,\2,\3,#' >> manifest.csv
+          done
+          test "$(wc -l < manifest.csv)" -gt 1
+          du -sh copy && wc -l manifest.csv
+      - uses: databricks/setup-cli@2bf4520fd10723ed5a22eca62a8c8a63714a7ba9 # v1.21.0
+      - name: Copy them to the volume
+        run: |
+          databricks fs cp copy "${VOLUME}" --recursive
+          databricks fs cp manifest.csv "${VOLUME}/manifest.csv" --overwrite
