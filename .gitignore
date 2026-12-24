@@ -1,0 +1,33 @@
+# Source files are never republished
+data/
+*.csv
+!tests/fixtures/*.csv
+*.gz
+*.parquet
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+*.tfvars
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# Tools and caches
+.tools/
+.venv/
+.databricks/
+.user.yml
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+.DS_Store
