@@ -11,10 +11,11 @@ resource "aws_s3_bucket_public_access_block" "landing" {
   restrict_public_buckets = true
 }
 
-# GitHub Actions signs in with a short-lived token: no AWS key is stored in GitHub
-resource "aws_iam_openid_connect_provider" "github" {
-  url            = "https://token.actions.githubusercontent.com"
-  client_id_list = ["sts.amazonaws.com"]
+# GitHub Actions signs in with a short-lived token: no AWS key is stored in GitHub.
+# The identity provider is shared by the whole account, so it is read here, not created:
+# destroying this stack must not break the other projects that use it.
+data "aws_iam_openid_connect_provider" "github" {
+  url = "https://token.actions.githubusercontent.com"
 }
 
 data "aws_iam_policy_document" "github_trust" {
@@ -23,7 +24,7 @@ data "aws_iam_policy_document" "github_trust" {
 
     principals {
       type        = "Federated"
-      identifiers = [aws_iam_openid_connect_provider.github.arn]
+      identifiers = [data.aws_iam_openid_connect_provider.github.arn]
     }
 
     condition {
@@ -70,6 +71,12 @@ resource "aws_budgets_budget" "monthly" {
   limit_amount = tostring(var.monthly_budget_usd)
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
+
+  # Free credits hide the spending: without this, the alert would only fire once they are gone
+  cost_types {
+    include_credit = false
+    include_refund = false
+  }
 
   notification {
     comparison_operator        = "GREATER_THAN"
