@@ -1,0 +1,28 @@
+[project]
+name = "airbnb-ten-cities"
+version = "0.1.0"
+description = "Who holds the Airbnb listings of ten large cities, and are their homes open all year"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pyspark==4.2.0", "pytest", "ruff"]
+dbt = ["dbt-databricks>=1.13,<1.14"]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "dbt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

@@ -1,0 +1,53 @@
+bundle:
+  name: airbnb-ten-cities
+
+variables:
+  catalog:
+    default: workspace
+  schema:
+    default: airbnb
+
+resources:
+  schemas:
+    airbnb:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+
+  volumes:
+    landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.airbnb.name}
+      name: landing
+      volume_type: MANAGED
+
+  jobs:
+    connection_test:
+      name: airbnb-connection-test
+      tasks:
+        - task_key: read_landing_file
+          environment_key: default
+          spark_python_task:
+            python_file: ./src/jobs/connection_test.py
+            parameters:
+              - --path
+              - /Volumes/${var.catalog}/${var.schema}/landing/connection_test/listings_sample.csv
+              - --table
+              - ${var.catalog}.${var.schema}.connection_test_listings
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+
+sync:
+  include:
+    - src/**
+  exclude:
+    - data/**
+    - infra/**
+    - dbt/**
+    - docs/**
+    - tests/**
+
+targets:
+  main:
+    default: true

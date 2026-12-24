@@ -1,0 +1,56 @@
+name: connection-test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # needed for the short-lived AWS credentials
+
+concurrency:
+  group: databricks
+  cancel-in-progress: false
+
+jobs:
+  s3-to-databricks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      TEST_FOLDER: dbfs:/Volumes/workspace/airbnb/landing/connection_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: eu-west-3
+          mask-aws-account-id: true
+      - name: Read the test file from S3
+        env:
+          BUCKET: ${{ secrets.LANDING_BUCKET }}
+        run: aws s3 cp "s3://${BUCKET}/connection_test/listings_sample.csv" listings_sample.csv
+      - uses: databricks/setup-cli@2bf4520fd10723ed5a22eca62a8c8a63714a7ba9 # v1.21.0
+      - name: Deploy the schema, the volume and the job
+        run: databricks bundle deploy
+      - name: Copy the file to Databricks
+        run: |
+          databricks fs mkdir "${TEST_FOLDER}"
+          databricks fs cp listings_sample.csv "${TEST_FOLDER}/listings_sample.csv" --overwrite
+      - name: Read it with PySpark
+        run: databricks bundle run connection_test
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.1"
+      - run: uv sync --locked --only-group dbt
+      - name: Read it with dbt
+        working-directory: dbt
+        env:
+          DBT_DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
+          DBT_ENV_SECRET_DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+        run: |
+          export DBT_DATABRICKS_HOST="${DATABRICKS_HOST#https://}"
+          uv run --no-sync dbt build --profiles-dir . --select connection_test

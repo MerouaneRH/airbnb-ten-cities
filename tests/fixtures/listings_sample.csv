@@ -1,0 +1,6 @@
+id,host_key,room_type,amenities,minimum_nights,last_scraped
+1,host-a,Entire home/apt,"[""Wifi"", ""Kitchen""]",2,2026-09-18
+2,host-a,Entire home/apt,"[""Wifi"", ""Desk, chair""]",30,2026-09-18
+3,host-b,Private room,"[""Line
+break""]",1,2026-09-19
+4,host-c,Hotel room,[],1,2026-09-20
