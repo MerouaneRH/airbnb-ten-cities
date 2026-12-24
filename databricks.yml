@@ -12,6 +12,10 @@ resources:
     airbnb:
       catalog_name: ${var.catalog}
       name: ${var.schema}
+      # The service identity owns the schema: people need an explicit right to read it
+      grants:
+        - principal: account users
+          privileges: [USE_SCHEMA, SELECT, READ_VOLUME]
 
   volumes:
     landing:
