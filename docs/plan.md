@@ -103,19 +103,34 @@ Work stops after each phase for approval.
 | Phase | Done when |
 |---|---|
 | 1. Exploration and plan | approved on 2026-12-24 |
-| 2. Connection test | Terraform creates the bucket and a read-only role; one small invented file goes from S3 to Databricks through GitHub Actions, then PySpark and dbt read it |
+| 2. Connection test | done on 2026-12-24, see below |
 | 3. AWS with Terraform | the stack is destroyed and rebuilt once with a test file; then the 80 files are stored, and a second run downloads nothing |
 | 4. PySpark | Paris first, then ten cities; row counts equal the source files; March 2026 is flagged for Paris |
 | 5. dbt | tests pass, and the Paris shares are 16.6%, 18.1%, 18.8% and 18.4% |
 | 6. Public page | the page is online without AWS; README and interview questions are ready |
 
+### Phase 2 result
+
+One invented file of 283 bytes went from S3 to Databricks through GitHub Actions in about two minutes.
+PySpark stored 4 rows and the 7 dbt checks passed.
+
+- GitHub reads S3 without any stored key. The role only accepts the main branch of this repository.
+- Databricks Free Edition accepts a separate service identity with a secret, valid until 2027-06-22.
+  It needs `workspace-access`, `databricks-sql-access`, and `USE CATALOG` and `CREATE SCHEMA` on the catalog.
+- The service identity owns the schema, so the right to read it is granted in `databricks.yml`.
+- The GitHub identity provider already existed in the AWS account for another project. Terraform reads
+  it and never manages it, otherwise destroying this stack would break the other project.
+- One value with a raw line break became null without any error. Phase 4 counts every value lost
+  during a conversion and rejects the row.
+
 ## Risks
 
 | Risk | Answer |
 |---|---|
-| Access from GitHub Actions to Databricks Free Edition is not verified, and its daily quota is not published | tested in phase 2; cities are added one by one; fallback: PySpark in Docker, not tested |
+| The daily quota of Databricks Free Edition is not published | cities are added one by one; fallback: PySpark in Docker, not tested |
 | GitHub Actions needs a stored secret for Databricks: signing in without one requires account admin rights, which Free Edition does not give | a separate service identity with limited rights and an expiry date, never the personal account |
-| The AWS account may close around 2027-04-24 (date to confirm) | the AWS phase comes first, the files are also kept in Databricks, the page does not need AWS |
+| The free AWS plan ends on 2027-04-24, then the account closes (97 USD of credits left on 2026-12-24) | the AWS phase comes first, the files are also kept in Databricks, the page does not need AWS |
+| The account runs at most 10 Lambda functions at once | the workflow starts 5 downloads at a time |
 | Other cities may have other gaps | completeness check on every version before any trend |
 | The threshold of 10 listings is a choice | results are also shown for 2 listings or more |
 | One company can use several accounts | the share of large hosts is a minimum |
