@@ -1,0 +1,495 @@
+city,neighbourhood_group,neighbourhood,open_listings,share_large_hosts_open
+amsterdam,,Bijlmer-Centrum,35,0.2857
+amsterdam,,Geuzenveld - Slotermeer,103,0.2136
+amsterdam,,Centrum-West,821,0.0816
+amsterdam,,Oud-Oost,356,0.0702
+amsterdam,,Centrum-Oost,657,0.0578
+amsterdam,,Bos en Lommer,286,0.0524
+amsterdam,,Oud-Noord,277,0.0433
+amsterdam,,Buitenveldert - Zuidas,87,0.0345
+amsterdam,,IJburg - Zeeburgereiland,108,0.0278
+amsterdam,,De Baarsjes - Oud-West,994,0.0241
+amsterdam,,De Pijp - Rivierenbuurt,681,0.0162
+amsterdam,,Zuid,403,0.0149
+amsterdam,,Westerpark,408,0.0098
+amsterdam,,Noord-Oost,120,0.0083
+amsterdam,,Watergraafsmeer,151,0.0066
+amsterdam,,De Aker - Nieuw Sloten,45,0.0
+amsterdam,,Gaasperdam - Driemond,35,0.0
+amsterdam,,Noord-West,187,0.0
+amsterdam,,Oostelijk Havengebied - Indische Buurt,228,0.0
+amsterdam,,Osdorp,41,0.0
+amsterdam,,Slotervaart,104,0.0
+athens,,ΖΑΠΠΕΙΟ,203,0.5222
+athens,,ΕΜΠΟΡΙΚΟ ΤΡΙΓΩΝΟ-ΠΛΑΚΑ,3156,0.4873
+athens,,ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ-ΠΛΑΤΕΙΑ ΒΑΘΗΣ,957,0.4859
+athens,,ΚΕΡΑΜΕΙΚΟΣ,437,0.4737
+athens,,ΠΕΤΡΑΛΩΝΑ,451,0.4545
+athens,,ΓΟΥΔΙ,271,0.4244
+athens,,ΓΚΑΖΙ,115,0.4087
+athens,,ΜΟΥΣΕΙΟ-ΕΞΑΡΧΕΙΑ-ΝΕΑΠΟΛΗ,1055,0.4057
+athens,,ΛΥΚΑΒΗΤΤΟΣ,173,0.4046
+athens,,ΝΙΡΒΑΝΑ,162,0.4012
+athens,,ΚΟΛΩΝΑΚΙ,467,0.4004
+athens,,ΘΗΣΕΙΟ,484,0.3988
+athens,,ΚΟΥΚΑΚΙ-ΜΑΚΡΥΓΙΑΝΝΗ,1341,0.3982
+athens,,ΑΚΑΔΗΜΙΑ ΠΛΑΤΩΝΟΣ,107,0.3738
+athens,,ΠΑΓΚΡΑΤΙ,557,0.3411
+athens,,1Ο ΝΕΚΡΟΤΑΦΕΙΟ,33,0.3333
+athens,,ΠΛΑΤΕΙΑ ΑΤΤΙΚΗΣ,520,0.3269
+athens,,ΚΥΨΕΛΗ,253,0.3241
+athens,,ΑΚΡΟΠΟΛΗ,438,0.3196
+athens,,ΑΜΠΕΛΟΚΗΠΟΙ,439,0.3144
+athens,,ΝΕΟΣ ΚΟΣΜΟΣ,1005,0.3095
+athens,,ΒΟΤΑΝΙΚΟΣ,103,0.301
+athens,,ΠΑΤΗΣΙΑ,150,0.3
+athens,,ΓΟΥΒΑ,91,0.2967
+athens,,ΕΛΛΗΝΟΡΩΣΩΝ,65,0.2769
+athens,,ΣΤΑΔΙΟ,247,0.2672
+athens,,ΠΛΑΤΕΙΑ ΑΜΕΡΙΚΗΣ,156,0.2628
+athens,,ΠΕΔΙΟ ΑΡΕΩΣ,98,0.2551
+athens,,ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ,71,0.2394
+athens,,ΙΛΙΣΙΑ,186,0.2366
+athens,,ΚΟΛΩΝΟΣ,108,0.2222
+athens,,ΑΝΩ ΚΥΨΕΛΗ,127,0.1969
+athens,,ΣΤΑΘΜΟΣ ΛΑΡΙΣΗΣ,67,0.194
+athens,,ΓΚΥΖΗ,97,0.1856
+athens,,ΣΕΠΟΛΙΑ,49,0.1429
+athens,,ΝΕΑ ΚΥΨΕΛΗ,53,0.1321
+athens,,ΑΝΩ ΠΑΤΗΣΙΑ,48,0.125
+barcelona,Sarrià-Sant Gervasi,Sant Gervasi - Galvany,400,0.7925
+barcelona,Les Corts,les Corts,183,0.7923
+barcelona,Sarrià-Sant Gervasi,el Putxet i el Farró,137,0.6788
+barcelona,Eixample,l'Antiga Esquerra de l'Eixample,698,0.6762
+barcelona,Sarrià-Sant Gervasi,Sant Gervasi - la Bonanova,59,0.661
+barcelona,Sarrià-Sant Gervasi,les Tres Torres,37,0.6216
+barcelona,Eixample,la Nova Esquerra de l'Eixample,457,0.6018
+barcelona,Eixample,la Sagrada Família,702,0.5912
+barcelona,Eixample,Sant Antoni,600,0.5867
+barcelona,Eixample,el Fort Pienc,348,0.5776
+barcelona,Sant Martí,el Camp de l'Arpa del Clot,170,0.5765
+barcelona,Sant Andreu,Sant Andreu,53,0.566
+barcelona,Sants-Montjuïc,Hostafrancs,115,0.5304
+barcelona,Sarrià-Sant Gervasi,Sarrià,57,0.5263
+barcelona,Eixample,la Dreta de l'Eixample,1658,0.5169
+barcelona,Gràcia,la Vila de Gràcia,719,0.5146
+barcelona,Ciutat Vella,"Sant Pere, Santa Caterina i la Ribera",662,0.4894
+barcelona,Horta-Guinardó,el Carmel,45,0.4889
+barcelona,Sant Martí,la Vila Olímpica del Poblenou,117,0.4872
+barcelona,Ciutat Vella,el Barri Gòtic,741,0.4696
+barcelona,Les Corts,la Maternitat i Sant Ramon,57,0.4561
+barcelona,Sant Martí,Provençals del Poblenou,55,0.4545
+barcelona,Sants-Montjuïc,Sants,206,0.4515
+barcelona,Sants-Montjuïc,el Poble Sec,580,0.4448
+barcelona,Sant Martí,el Poblenou,310,0.4419
+barcelona,Sants-Montjuïc,Sants - Badal,103,0.4175
+barcelona,Ciutat Vella,la Barceloneta,322,0.4068
+barcelona,Gràcia,Vallcarca i els Penitents,42,0.4048
+barcelona,Gràcia,el Camp d'en Grassot i Gràcia Nova,195,0.3897
+barcelona,Ciutat Vella,el Raval,845,0.3834
+barcelona,Gràcia,la Salut,71,0.3803
+barcelona,Horta-Guinardó,el Guinardó,66,0.3636
+barcelona,Sant Martí,Diagonal Mar i el Front Marítim del Poblenou,95,0.3579
+barcelona,Sant Martí,el Parc i la Llacuna del Poblenou,126,0.3571
+barcelona,Sant Martí,el Clot,48,0.3542
+barcelona,Horta-Guinardó,Can Baró,30,0.3333
+barcelona,Horta-Guinardó,el Baix Guinardó,63,0.3175
+barcelona,Sant Andreu,Navas,34,0.2941
+barcelona,Sants-Montjuïc,la Font de la Guatlla,47,0.2553
+barcelona,Sant Martí,el Besòs i el Maresme,65,0.2308
+barcelona,Sant Andreu,la Sagrera,32,0.2188
+barcelona,Sants-Montjuïc,la Bordeta,62,0.1452
+barcelona,Sant Martí,Sant Martí de Provençals,34,0.0882
+barcelona,Sants-Montjuïc,la Marina de Port,41,0.0488
+berlin,Treptow - Köpenick,Oberschöneweide,34,0.5588
+berlin,Mitte,Brunnenstr. Nord,200,0.52
+berlin,Charlottenburg-Wilm.,Grunewald,61,0.4426
+berlin,Charlottenburg-Wilm.,Otto-Suhr-Allee,148,0.3784
+berlin,Charlottenburg-Wilm.,Halensee,71,0.3662
+berlin,Mitte,Alexanderplatz,670,0.3657
+berlin,Charlottenburg-Wilm.,Kurfürstendamm,148,0.3649
+berlin,Lichtenberg,Karlshorst,44,0.3636
+berlin,Friedrichshain-Kreuzberg,Südliche Friedrichstadt,202,0.3564
+berlin,Friedrichshain-Kreuzberg,Karl-Marx-Allee-Süd,172,0.3547
+berlin,Charlottenburg-Wilm.,Volkspark Wilmersdorf,79,0.3418
+berlin,Charlottenburg-Wilm.,Heerstrasse,46,0.3261
+berlin,Tempelhof - Schöneberg,Tempelhof,139,0.3022
+berlin,Steglitz - Zehlendorf,Schloßstr.,30,0.3
+berlin,Tempelhof - Schöneberg,Schöneberg-Nord,201,0.2886
+berlin,Mitte,Parkviertel,97,0.2784
+berlin,Tempelhof - Schöneberg,Friedenau,54,0.2778
+berlin,Reinickendorf,Ost 2,36,0.2778
+berlin,Friedrichshain-Kreuzberg,Frankfurter Allee Süd FK,438,0.2671
+berlin,Mitte,Wedding Zentrum,121,0.2397
+berlin,Mitte,Osloer Straße,84,0.2381
+berlin,Mitte,Brunnenstr. Süd,370,0.2324
+berlin,Mitte,Moabit West,154,0.2273
+berlin,Charlottenburg-Wilm.,Schloß Charlottenburg,82,0.2195
+berlin,Pankow,Prenzlauer Berg Nordwest,187,0.2193
+berlin,Friedrichshain-Kreuzberg,südliche Luisenstadt,183,0.2186
+berlin,Lichtenberg,Neu Lichtenberg,65,0.2154
+berlin,Charlottenburg-Wilm.,Mierendorffplatz,38,0.2105
+berlin,Pankow,Prenzlauer Berg Südwest,274,0.208
+berlin,Steglitz - Zehlendorf,Albrechtstr.,50,0.2
+berlin,Friedrichshain-Kreuzberg,nördliche Luisenstadt,117,0.1966
+berlin,Pankow,Prenzlauer Berg Süd,195,0.1949
+berlin,Neukölln,Britz,32,0.1875
+berlin,Mitte,Moabit Ost,160,0.1875
+berlin,Charlottenburg-Wilm.,Kantstraße,86,0.186
+berlin,Friedrichshain-Kreuzberg,Karl-Marx-Allee-Nord,93,0.172
+berlin,Pankow,Helmholtzplatz,153,0.1699
+berlin,Friedrichshain-Kreuzberg,Frankfurter Allee Nord,136,0.1691
+berlin,Pankow,Prenzlauer Berg Nord,102,0.1667
+berlin,Neukölln,Rixdorf,118,0.1525
+berlin,Pankow,Pankow Süd,61,0.1475
+berlin,Neukölln,Neuköllner Mitte/Zentrum,167,0.1377
+berlin,Tempelhof - Schöneberg,Schöneberg-Süd,144,0.1319
+berlin,Charlottenburg-Wilm.,Düsseldorfer Straße,146,0.1233
+berlin,Pankow,Weißensee,101,0.1188
+berlin,Neukölln,Reuterstraße,175,0.1143
+berlin,Mitte,Tiergarten Süd,100,0.1
+berlin,Charlottenburg-Wilm.,Neue Kantstraße,103,0.0971
+berlin,Neukölln,Schillerpromenade,134,0.097
+berlin,Pankow,Prenzlauer Berg Ost,84,0.0952
+berlin,Friedrichshain-Kreuzberg,Tempelhofer Vorstadt,374,0.0909
+berlin,Mitte,Regierungsviertel,92,0.087
+berlin,Pankow,Blankenfelde/Niederschönhausen,40,0.05
+berlin,Steglitz - Zehlendorf,Zehlendorf  Nord,46,0.0435
+berlin,Steglitz - Zehlendorf,Drakestr.,49,0.0408
+berlin,Steglitz - Zehlendorf,Zehlendorf  Südwest,35,0.0286
+berlin,Lichtenberg,Rummelsburger Bucht,36,0.0278
+berlin,Pankow,Pankow Zentrum,56,0.0179
+berlin,Treptow - Köpenick,Alt  Treptow,53,0.0
+berlin,Treptow - Köpenick,Friedrichshagen,30,0.0
+berlin,Steglitz - Zehlendorf,Ostpreußendamm,30,0.0
+berlin,Treptow - Köpenick,Rahnsdorf/Hessenwinkel,36,0.0
+berlin,Neukölln,Rudow,43,0.0
+berlin,Treptow - Köpenick,Schmöckwitz/Karolinenhof/Rauchfangswerder,33,0.0
+berlin,Charlottenburg-Wilm.,Westend,63,0.0
+lisbon,Lisboa,Areeiro,313,0.5719
+lisbon,Lisboa,Campolide,297,0.5455
+lisbon,Amadora,Venteira,80,0.5125
+lisbon,Lourinh,Ribamar,51,0.5098
+lisbon,Lisboa,Avenidas Novas,628,0.4936
+lisbon,Vila Franca De Xira,Vila Franca de Xira,39,0.4872
+lisbon,Amadora,Mina de gua,60,0.4833
+lisbon,Lisboa,Campo de Ourique,402,0.4751
+lisbon,Lisboa,Arroios,1904,0.4606
+lisbon,Lisboa,Santo Antnio,1380,0.4493
+lisbon,Odivelas,Pvoa de Santo Adrio e Olival de Basto,38,0.4474
+lisbon,Lisboa,Penha de Frana,558,0.4427
+lisbon,Loures,Moscavide e Portela,100,0.41
+lisbon,Torres Vedras,So Pedro da Cadeira,44,0.4091
+lisbon,Lisboa,Misericrdia,2518,0.4007
+lisbon,Lisboa,Santa Maria Maior,3525,0.3991
+lisbon,Lisboa,Ajuda,217,0.3733
+lisbon,Alenquer,Alenquer (Santo Estvo e Triana),39,0.359
+lisbon,Lourinh,Lourinh e Atalaia,353,0.3484
+lisbon,Lisboa,Estrela,900,0.34
+lisbon,Lisboa,So Vicente,1158,0.3187
+lisbon,Lisboa,Olivais,180,0.3167
+lisbon,Torres Vedras,Silveira,131,0.3053
+lisbon,Lisboa,Beato,124,0.2984
+lisbon,Lisboa,Alcntara,270,0.2889
+lisbon,Torres Vedras,A dos Cunhados e Maceira,150,0.2867
+lisbon,Cascais,So Domingos de Rana,84,0.2857
+lisbon,Lisboa,Alvalade,210,0.281
+lisbon,Cascais,Cascais e Estoril,1500,0.274
+lisbon,Sintra,Agualva e Mira-Sintra,37,0.2703
+lisbon,Mafra,Ericeira,682,0.2625
+lisbon,Oeiras,"Algs, Linda-a-Velha e Cruz Quebrada-Dafundo",134,0.2612
+lisbon,Mafra,Encarnao,52,0.25
+lisbon,Mafra,Carvoeira,96,0.2396
+lisbon,Cascais,Alcabideche,159,0.239
+lisbon,Sintra,Queluz e Belas,56,0.2321
+lisbon,Lisboa,Parque das Naes,293,0.2253
+lisbon,Mafra,Mafra,53,0.2075
+lisbon,Lourinh,Santa Brbara,34,0.2059
+lisbon,Lisboa,Belm,253,0.2055
+lisbon,Sintra,"S.Maria, S.Miguel, S.Martinho, S.Pedro Penaferrim",634,0.205
+lisbon,Lisboa,Benfica,63,0.1905
+lisbon,Sintra,Colares,456,0.1754
+lisbon,Lisboa,So Domingos de Benfica,120,0.175
+lisbon,Mafra,Santo Isidoro,220,0.1727
+lisbon,Sintra,Rio de Mouro,53,0.1698
+lisbon,Cascais,Carcavelos e Parede,400,0.1675
+lisbon,Lisboa,Santa Clara,37,0.1622
+lisbon,Loures,Sacavm e Prior Velho,57,0.1579
+lisbon,Lisboa,Carnide,30,0.1333
+lisbon,Oeiras,"Oeiras e S.Julio da Barra, Pao de Arcos e Caxias",234,0.1282
+lisbon,Lisboa,Lumiar,118,0.1102
+lisbon,Sintra,So Joo das Lampas e Terrugem,174,0.1034
+lisbon,Lisboa,Marvila,84,0.0952
+lisbon,Sintra,Algueiro-Mem Martins,44,0.0682
+lisbon,Torres Vedras,"S.Pedro e Santiago, S.Maria e S.Miguel, e Mataces",41,0.0488
+lisbon,Odivelas,Odivelas,75,0.04
+lisbon,Amadora,guas Livres,62,0.0323
+lisbon,Loures,Santo Antnio dos Cavaleiros e Frielas,34,0.0294
+lisbon,Loures,"Santa Iria de Azoia, So Joo da Talha e Bobadela",36,0.0278
+lisbon,Sintra,"Almargem do Bispo, Pro Pinheiro e Montelavar",31,0.0
+lisbon,Sintra,Massam e Monte Abrao,41,0.0
+london,,Westminster,8394,0.5369
+london,,City of London,515,0.5301
+london,,Kensington and Chelsea,4944,0.5138
+london,,Camden,4508,0.4437
+london,,Brent,2141,0.3265
+london,,Hammersmith and Fulham,2866,0.3248
+london,,Tower Hamlets,4155,0.3155
+london,,Islington,2718,0.3032
+london,,Barnet,1829,0.2728
+london,,Southwark,3231,0.2612
+london,,Ealing,1721,0.2597
+london,,Hillingdon,789,0.2548
+london,,Wandsworth,2893,0.2392
+london,,Harrow,575,0.233
+london,,Hounslow,1022,0.2299
+london,,Lambeth,3050,0.2207
+london,,Newham,1767,0.2201
+london,,Redbridge,809,0.2176
+london,,Merton,1064,0.2096
+london,,Hackney,3051,0.1963
+london,,Haringey,1518,0.1831
+london,,Enfield,742,0.1792
+london,,Bromley,719,0.1586
+london,,Sutton,411,0.1557
+london,,Croydon,1304,0.1534
+london,,Barking and Dagenham,547,0.1517
+london,,Greenwich,1357,0.1363
+london,,Kingston upon Thames,492,0.1341
+london,,Havering,434,0.1244
+london,,Waltham Forest,1205,0.117
+london,,Richmond upon Thames,828,0.099
+london,,Lewisham,1564,0.0889
+london,,Bexley,509,0.0707
+madrid,Usera,Orcasur,45,0.8
+madrid,Arganzuela,Atocha,47,0.766
+madrid,Chamartín,Nueva España,125,0.728
+madrid,Retiro,Adelfas,92,0.7065
+madrid,Chamberí,Almagro,180,0.6278
+madrid,Chamberí,Vallehermoso,77,0.6104
+madrid,Salamanca,Castellana,129,0.6047
+madrid,Chamartín,El Viso,91,0.6044
+madrid,Chamartín,Hispanoamérica,127,0.5984
+madrid,Chamberí,Gaztambide,189,0.5979
+madrid,Salamanca,Recoletos,226,0.5973
+madrid,Tetuán,Castillejos,201,0.597
+madrid,Salamanca,Goya,280,0.5929
+madrid,Tetuán,Cuatro Caminos,353,0.5836
+madrid,Chamberí,Trafalgar,345,0.5739
+madrid,Chamberí,Rios Rosas,199,0.5628
+madrid,Retiro,Pacífico,224,0.5625
+madrid,Moncloa - Aravaca,Argüelles,222,0.5495
+madrid,Salamanca,Lista,170,0.5412
+madrid,Tetuán,Berruguete,191,0.5393
+madrid,Usera,Almendrales,80,0.5375
+madrid,Salamanca,Guindalera,277,0.5235
+madrid,Centro,Palacio,1347,0.5197
+madrid,Chamartín,Castilla,64,0.5156
+madrid,Centro,Cortes,788,0.481
+madrid,Villaverde,San Andrés,71,0.4789
+madrid,Tetuán,Bellas Vistas,172,0.4767
+madrid,Centro,Sol,957,0.4765
+madrid,Tetuán,Valdeacederas,179,0.4749
+madrid,Chamberí,Arapiles,154,0.474
+madrid,Centro,Justicia,912,0.4682
+madrid,Retiro,Ibiza,192,0.4635
+madrid,Retiro,Jerónimos,74,0.4459
+madrid,Centro,Universidad,1481,0.4429
+madrid,Hortaleza,Canillas,121,0.438
+madrid,Retiro,Estrella,32,0.4375
+madrid,Ciudad Lineal,San Pascual,39,0.4359
+madrid,Chamartín,Ciudad Jardín,93,0.4301
+madrid,Carabanchel,Comillas,115,0.4261
+madrid,Moncloa - Aravaca,Casa de Campo,80,0.425
+madrid,Chamartín,Prosperidad,154,0.4156
+madrid,Hortaleza,Pinar del Rey,102,0.402
+madrid,Ciudad Lineal,Quintana,80,0.3875
+madrid,Arganzuela,Legazpi,31,0.3871
+madrid,San Blas - Canillejas,Canillejas,86,0.3837
+madrid,Hortaleza,Valdefuentes,131,0.3817
+madrid,Moncloa - Aravaca,Ciudad Universitaria,66,0.3788
+madrid,Puente de Vallecas,Numancia,163,0.362
+madrid,Tetuán,Almenara,135,0.3556
+madrid,Retiro,Niño Jesús,51,0.3529
+madrid,Usera,San Fermín,37,0.3514
+madrid,Carabanchel,Opañel,94,0.3511
+madrid,Arganzuela,Acacias,135,0.3481
+madrid,Centro,Embajadores,1889,0.3383
+madrid,Fuencarral - El Pardo,Valverde,86,0.3372
+madrid,Moratalaz,Fontarrón,39,0.3333
+madrid,Arganzuela,Palos de Moguer,291,0.323
+madrid,Salamanca,Fuente del Berro,124,0.3145
+madrid,Carabanchel,San Isidro,135,0.3111
+madrid,Puente de Vallecas,Palomeras Sureste,36,0.3056
+madrid,Puente de Vallecas,San Diego,177,0.2994
+madrid,Usera,Moscardó,104,0.2788
+madrid,Moncloa - Aravaca,Aravaca,40,0.275
+madrid,Ciudad Lineal,Pueblo Nuevo,178,0.2584
+madrid,Arganzuela,Delicias,121,0.2562
+madrid,Latina,Aguilas,43,0.2558
+madrid,Arganzuela,Imperial,134,0.2537
+madrid,Usera,Zofío,40,0.25
+madrid,Villa de Vallecas,Casco Histórico de Vallecas,51,0.2353
+madrid,Villaverde,Los Angeles,39,0.2308
+madrid,Usera,Pradolongo,40,0.225
+madrid,Ciudad Lineal,Concepción,72,0.2222
+madrid,Puente de Vallecas,Palomeras Bajas,36,0.2222
+madrid,Puente de Vallecas,Portazgo,36,0.2222
+madrid,San Blas - Canillejas,Simancas,73,0.2192
+madrid,Fuencarral - El Pardo,Pilar,53,0.2075
+madrid,Moncloa - Aravaca,Valdezarza,59,0.2034
+madrid,San Blas - Canillejas,Rejas,114,0.193
+madrid,Fuencarral - El Pardo,Peñagrande,49,0.1837
+madrid,Carabanchel,Buenavista,46,0.1739
+madrid,Arganzuela,Chopera,91,0.1538
+madrid,Ciudad Lineal,Ventas,182,0.1374
+madrid,Carabanchel,Puerta Bonita,53,0.1321
+madrid,Carabanchel,Abrantes,36,0.1111
+madrid,Latina,Lucero,52,0.0962
+madrid,Latina,Puerta del Angel,166,0.0904
+madrid,Barajas,Timón,47,0.0851
+madrid,Latina,Aluche,51,0.0784
+madrid,Barajas,Casco Histórico de Barajas,43,0.0698
+madrid,Puente de Vallecas,Entrevías,50,0.06
+madrid,Carabanchel,Vista Alegre,76,0.0526
+madrid,Latina,Cármenes,37,0.027
+madrid,San Blas - Canillejas,Arcos,42,0.0238
+madrid,Vicálvaro,Casco Histórico de Vicálvaro,39,0.0
+new-york-city,Manhattan,Upper East Side,979,0.7099
+new-york-city,Manhattan,Murray Hill,406,0.7044
+new-york-city,Manhattan,Kips Bay,265,0.6906
+new-york-city,Brooklyn,Fort Hamilton,92,0.6848
+new-york-city,Manhattan,Financial District,444,0.6757
+new-york-city,Manhattan,Little Italy,103,0.6699
+new-york-city,Manhattan,Hell's Kitchen,1143,0.6378
+new-york-city,Manhattan,Upper West Side,886,0.6366
+new-york-city,Manhattan,Chelsea,571,0.6147
+new-york-city,Manhattan,Nolita,96,0.6146
+new-york-city,Manhattan,Tribeca,121,0.595
+new-york-city,Manhattan,Theater District,356,0.5843
+new-york-city,Queens,Woodside,154,0.5649
+new-york-city,Manhattan,Midtown,1670,0.5617
+new-york-city,Manhattan,Gramercy,150,0.5333
+new-york-city,Queens,Elmhurst,148,0.5135
+new-york-city,Manhattan,Flatiron District,60,0.4833
+new-york-city,Manhattan,Lower East Side,383,0.4334
+new-york-city,Manhattan,West Village,260,0.4308
+new-york-city,Queens,Jamaica Estates,31,0.4194
+new-york-city,Manhattan,Morningside Heights,64,0.4063
+new-york-city,Manhattan,Chinatown,190,0.3895
+new-york-city,Manhattan,Greenwich Village,107,0.3832
+new-york-city,Manhattan,SoHo,171,0.3626
+new-york-city,Queens,Bayside,48,0.3333
+new-york-city,Queens,Long Island City,301,0.3223
+new-york-city,Manhattan,East Village,399,0.3183
+new-york-city,Manhattan,Inwood,76,0.3158
+new-york-city,Queens,Ridgewood,163,0.3129
+new-york-city,Manhattan,East Harlem,397,0.2897
+new-york-city,Manhattan,Washington Heights,247,0.2874
+new-york-city,Queens,Rego Park,46,0.2826
+new-york-city,Bronx,Mount Hope,36,0.2778
+new-york-city,Brooklyn,Greenpoint,253,0.2648
+new-york-city,Queens,Far Rockaway,46,0.2609
+new-york-city,Brooklyn,Bedford-Stuyvesant,1496,0.2259
+new-york-city,Queens,Maspeth,60,0.2167
+new-york-city,Queens,Sunnyside,145,0.2138
+new-york-city,Queens,Glendale,50,0.2
+new-york-city,Manhattan,Harlem,1058,0.1966
+new-york-city,Brooklyn,Kensington,51,0.1961
+new-york-city,Queens,Jackson Heights,106,0.1887
+new-york-city,Brooklyn,Bushwick,628,0.1879
+new-york-city,Queens,Corona,35,0.1714
+new-york-city,Brooklyn,Sunset Park,194,0.1701
+new-york-city,Brooklyn,Clinton Hill,170,0.1647
+new-york-city,Brooklyn,Cypress Hills,153,0.1634
+new-york-city,Queens,Woodhaven,67,0.1493
+new-york-city,Brooklyn,Gowanus,88,0.1477
+new-york-city,Brooklyn,Boerum Hill,69,0.1449
+new-york-city,Brooklyn,Crown Heights,631,0.1395
+new-york-city,Brooklyn,Brighton Beach,44,0.1364
+new-york-city,Brooklyn,Downtown Brooklyn,50,0.12
+new-york-city,Queens,Astoria,293,0.1195
+new-york-city,Queens,Forest Hills,60,0.1167
+new-york-city,Brooklyn,Williamsburg,791,0.115
+new-york-city,Queens,Flushing,263,0.1141
+new-york-city,Brooklyn,Prospect-Lefferts Gardens,179,0.1117
+new-york-city,Queens,Ozone Park,64,0.0781
+new-york-city,Queens,Richmond Hill,92,0.0761
+new-york-city,Brooklyn,East Flatbush,436,0.0688
+new-york-city,Brooklyn,Fort Greene,133,0.0602
+new-york-city,Brooklyn,Flatbush,240,0.0583
+new-york-city,Queens,Arverne,73,0.0548
+new-york-city,Brooklyn,Prospect Heights,73,0.0548
+new-york-city,Brooklyn,East New York,246,0.0528
+new-york-city,Brooklyn,Brownsville,80,0.05
+new-york-city,Brooklyn,Bay Ridge,86,0.0465
+new-york-city,Brooklyn,Park Slope,151,0.0464
+new-york-city,Brooklyn,Carroll Gardens,73,0.0411
+new-york-city,Brooklyn,Sheepshead Bay,90,0.0333
+new-york-city,Brooklyn,Bensonhurst,36,0.0278
+new-york-city,Brooklyn,Borough Park,37,0.027
+new-york-city,Brooklyn,South Slope,92,0.0217
+new-york-city,Queens,Jamaica,241,0.0166
+new-york-city,Queens,East Elmhurst,161,0.0062
+new-york-city,Brooklyn,Canarsie,194,0.0052
+new-york-city,Bronx,Allerton,38,0.0
+new-york-city,Queens,Cambria Heights,54,0.0
+new-york-city,Queens,College Point,43,0.0
+new-york-city,Bronx,Concourse,34,0.0
+new-york-city,Queens,Ditmars Steinway,129,0.0
+new-york-city,Bronx,Edenwald,31,0.0
+new-york-city,Brooklyn,Flatlands,92,0.0
+new-york-city,Bronx,Fordham,43,0.0
+new-york-city,Brooklyn,Gravesend,44,0.0
+new-york-city,Bronx,Kingsbridge,30,0.0
+new-york-city,Queens,Laurelton,58,0.0
+new-york-city,Bronx,Longwood,32,0.0
+new-york-city,Brooklyn,Midwood,33,0.0
+new-york-city,Bronx,Morris Park,30,0.0
+new-york-city,Bronx,Mott Haven,53,0.0
+new-york-city,Bronx,Pelham Gardens,32,0.0
+new-york-city,Queens,Queens Village,63,0.0
+new-york-city,Queens,Rockaway Beach,43,0.0
+new-york-city,Queens,Rosedale,97,0.0
+new-york-city,Queens,South Ozone Park,62,0.0
+new-york-city,Queens,Springfield Gardens,133,0.0
+new-york-city,Queens,St. Albans,117,0.0
+new-york-city,Staten Island,Tompkinsville,36,0.0
+new-york-city,Bronx,Wakefield,55,0.0
+new-york-city,Bronx,Williamsbridge,32,0.0
+new-york-city,Brooklyn,Windsor Terrace,54,0.0
+paris,,Bourse,2265,0.4159
+paris,,Temple,2671,0.392
+paris,,Élysée,2089,0.3863
+paris,,Louvre,1498,0.3538
+paris,,Hôtel-de-Ville,1856,0.3411
+paris,,Palais-Bourbon,1682,0.3407
+paris,,Luxembourg,1844,0.3395
+paris,,Passy,3526,0.2742
+paris,,Opéra,2467,0.2716
+paris,,Panthéon,1797,0.2682
+paris,,Batignolles-Monceau,3314,0.252
+paris,,Vaugirard,4033,0.2242
+paris,,Entrepôt,3243,0.2183
+paris,,Reuilly,1926,0.1968
+paris,,Popincourt,4155,0.1822
+paris,,Observatoire,1741,0.1683
+paris,,Gobelins,1541,0.1512
+paris,,Buttes-Montmartre,4594,0.1426
+paris,,Ménilmontant,2254,0.0954
+paris,,Buttes-Chaumont,2324,0.0856
+rome,,I Centro Storico,17429,0.2535
+rome,,XIII Aurelia,2379,0.1623
+rome,,II Parioli/Nomentano,2170,0.1594
+rome,,XV Cassia/Flaminia,504,0.1468
+rome,,VIII Appia Antica,1030,0.1447
+rome,,VII San Giovanni/Cinecittà,2861,0.1363
+rome,,XII Monte Verde,1778,0.1339
+rome,,IV Tiburtina,556,0.0971
+rome,,XIV Monte Mario,714,0.0924
+rome,,XI Arvalia/Portuense,661,0.0908
+rome,,V Prenestino/Centocelle,1567,0.09
+rome,,X Ostia/Acilia,893,0.0638
+rome,,III Monte Sacro,512,0.0605
+rome,,IX Eur,358,0.0559
+rome,,VI Roma delle Torri,313,0.0288

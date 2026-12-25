@@ -1,5 +1,5 @@
 # Source files are never republished
-data/
+/data/
 *.csv
 # except the totals read by the public page
 !app/data/*.csv
