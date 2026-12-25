@@ -116,7 +116,7 @@ Each phase ends with a check before the next one starts.
 | 3. AWS with Terraform | done on 2026-12-25, see below |
 | 4. PySpark | done on 2026-12-25, see below |
 | 5. dbt | done on 2026-12-25, see below |
-| 6. Public page | the page reads small files of totals and works without AWS or Databricks |
+| 6. Public page | done on 2026-12-25: [airbnb-ten-cities.streamlit.app](https://airbnb-ten-cities.streamlit.app) reads small files of totals and works without AWS or Databricks |
 
 ### Phase 2 result
 

@@ -1,5 +1,10 @@
 # Who really runs Airbnb in ten large cities?
 
+[![ci](https://github.com/MerouaneRH/airbnb-ten-cities/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MerouaneRH/airbnb-ten-cities/actions/workflows/ci.yml)
+
+**Live page: [airbnb-ten-cities.streamlit.app](https://airbnb-ten-cities.streamlit.app)**, in French and in English.
+It sleeps when nobody visits it: one click wakes it up.
+
 A data pipeline that measures how many Airbnb listings are held by large hosts, and whether their homes are
 open all year. It covers Paris, London, Barcelona, Madrid, Rome, Lisbon, Amsterdam, Berlin, New York and
 Athens, with four versions of the data between December 2025 and September 2026.
