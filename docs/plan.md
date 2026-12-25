@@ -89,13 +89,16 @@ the source changes every three months.
 | silver | `silver_night_changes` | listing, version and month: nights closed or reopened since the previous usable version |
 | silver | `silver_rejects` | rejected source row, with its reasons |
 | silver | `silver_version_quality` | city and version: row counts, completeness |
+| gold | `dim_version` | city and version, with the previous usable version |
+| gold | `dim_neighbourhood` | neighbourhood |
 | gold | `dim_listing` | listing and period (type 2: host, licence, minimum stay, room type) |
-| gold | `dim_neighbourhood`, `dim_version` | neighbourhood, city version |
-| gold | `fct_host_version` | host and version, with the number of listings and the host group |
+| gold | `fct_host_version` | host and version, with the size of the host |
 | gold | `fct_listing_version` | listing and version |
-| gold | `fct_open_nights_month` | listing, version and month |
-| gold | `mart_large_hosts` | city, neighbourhood and version |
-| gold | `mart_open_nights` | city, host group and month |
+| gold | `fct_open_nights_month` | listing, version and month (view) |
+| gold | `mart_large_hosts_city`, `mart_large_hosts_neighbourhood` | city or neighbourhood, and version |
+| gold | `mart_open_nights_year` | city, version and size of host |
+| gold | `mart_open_nights_month` | city, version, size of host and month |
+| gold | `mart_night_changes` | city, version, size of host and month: nights closed since the previous usable version |
 
 The type 2 history is rebuilt from the files with window functions. dbt snapshots are not used: they
 record a change when they run, and the four versions already exist.
@@ -110,7 +113,7 @@ Work stops after each phase for approval.
 | 2. Connection test | done on 2026-12-24, see below |
 | 3. AWS with Terraform | done on 2026-12-25, see below |
 | 4. PySpark | done on 2026-12-25, see below |
-| 5. dbt | tests pass, and the Paris shares are 16.6%, 18.1%, 18.8% and 18.4% |
+| 5. dbt | done on 2026-12-25, see below |
 | 6. Public page | the page is online without AWS; README and interview questions are ready |
 
 ### Phase 2 result
@@ -189,6 +192,22 @@ open night, nights are medians of active listings:
 
 **Known defect of the source.** In Paris in September, 788 listings have a calendar of 366 to 370 nights:
 two readings a few days apart were merged. For 737 of them the two source files disagree on the open nights.
+
+### Phase 5 result
+
+`dbt build` creates 11 models and runs 42 data tests and 3 unit tests in about two minutes.
+
+- `dim_listing` holds 608,395 periods for 437,059 listings. On the Paris version of September it finds 432 new
+  hosts, 103 new room types and 1,940 new licences, as the separate calculation did.
+- An empty minimum stay keeps the last known value. Without this rule, 2,119 false changes would appear.
+- Ventosa is the name of two places around Lisbon, so the key of a neighbourhood holds its municipality.
+- The tests were tested: with a wrong definition of a large host, the unit test failed, eight models were
+  skipped and the published figures did not move.
+- The five result tables have a contract: a renamed or retyped column stops the build.
+
+Share of the open listings held by large hosts, December 2025 to September 2026: up in Lisbon (+3.4 points),
+Athens (+3.2), Rome (+2.9), Paris (+2.7) and London (+1.6); down in Barcelona (-4.0) and New York City (-1.2);
+almost stable in Madrid, Berlin and Amsterdam.
 
 ## Risks
 
