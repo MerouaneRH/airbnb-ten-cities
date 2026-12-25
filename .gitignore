@@ -1,6 +1,8 @@
 # Source files are never republished
 data/
 *.csv
+# except the totals read by the public page
+!app/data/*.csv
 *.gz
 *.parquet
 # Secrets and local settings
@@ -32,3 +34,5 @@ dbt/logs/
 dbt/dbt_packages/
 logs/
 .DS_Store
+# Personal notes
+interview/

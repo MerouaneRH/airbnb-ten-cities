@@ -1,4 +1,6 @@
-# Plan
+# Plan and results
+
+Written before the first line of code, then completed at the end of each phase.
 
 ## Question
 
@@ -105,16 +107,16 @@ record a change when they run, and the four versions already exist.
 
 ## Phases
 
-Work stops after each phase for approval.
+Each phase ends with a check before the next one starts.
 
 | Phase | Done when |
 |---|---|
-| 1. Exploration and plan | approved on 2026-12-24 |
+| 1. Exploration and plan | done on 2026-12-24 |
 | 2. Connection test | done on 2026-12-24, see below |
 | 3. AWS with Terraform | done on 2026-12-25, see below |
 | 4. PySpark | done on 2026-12-25, see below |
 | 5. dbt | done on 2026-12-25, see below |
-| 6. Public page | the page is online without AWS; README and interview questions are ready |
+| 6. Public page | the page reads small files of totals and works without AWS or Databricks |
 
 ### Phase 2 result
 
@@ -215,7 +217,7 @@ almost stable in Madrid, Berlin and Amsterdam.
 |---|---|
 | The daily quota of Databricks Free Edition is not published | cities are added one by one; fallback: PySpark in Docker, not tested |
 | GitHub Actions needs a stored secret for Databricks: signing in without one requires account admin rights, which Free Edition does not give | a separate service identity with limited rights and an expiry date, never the personal account |
-| The free AWS plan ends on 2027-04-24, then the account closes (97 USD of credits left on 2026-12-24) | the AWS phase comes first, the files are also kept in Databricks, the page does not need AWS |
+| The free AWS plan ends in April 2027, then the account closes | the AWS phase comes first, the files are also kept in Databricks, the page does not need AWS |
 | The account runs at most 10 Lambda functions at once | the workflow starts 5 downloads at a time |
 | March 2026 is incomplete in at least five cities | completeness check on every city and version before any trend |
 | The threshold of 10 listings is a choice | results are also shown for 2 listings or more |

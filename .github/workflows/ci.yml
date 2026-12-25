@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: No source data in the repository
         run: |
-          if git ls-files | grep -iE '\.(csv|gz|parquet|json|xlsx?)$'; then
+          if git ls-files | grep -iE '\.(csv|gz|parquet|json|xlsx?)$' | grep -v '^app/data/'; then
             echo "Source data must stay out of the repository"
             exit 1
           fi
@@ -36,6 +36,10 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - name: The page and the project use the same library versions
+        run: |
+          uv export --only-group app --no-hashes --no-emit-project -q -o app/requirements.txt
+          git diff --exit-code app/requirements.txt
       - run: uv run pytest
       - name: dbt parse, no Databricks needed
         working-directory: dbt
