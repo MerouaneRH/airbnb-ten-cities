@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: fct_host_version
+    description: One row per host and version, with the size of the host in the city
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [version_key, host_key]
+    columns:
+      - name: version_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_version')
+                field: version_key
+      - name: listings
+        description: Listings of the host in this city and this version
+      - name: host_group
+        description: 1, 2 to 9, or 10 or more listings. A large host has 10 or more
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["1", "2 to 9", "10 or more"]
+
+  - name: fct_listing_version
+    description: One row per listing and version
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [version_key, listing_id]
+    columns:
+      - name: version_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_version')
+                field: version_key
+      - name: neighbourhood_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_neighbourhood')
+                field: neighbourhood_key
+      - name: listing_period_key
+        description: State of the listing on the day of the version
+        data_tests: [not_null]
+      - name: is_carried_over
+        description: Not found by this scrape, but still online. Copied from the previous one
+      - name: is_open
+        description: At least one open night in the next 365 days
+        data_tests: [not_null]
+      - name: is_active
+        description: At least one review in the last 12 months
+        data_tests: [not_null]
+
+  - name: fct_open_nights_month
+    description: Open nights of each listing, by version and month
+    columns:
+      - name: is_full_month
+        description: False for the first and last months of a calendar, which are cut
+
+unit_tests:
+  - name: the_size_of_a_host_changes_at_two_and_ten_listings
+    model: fct_host_version
+    given:
+      - input: source('silver', 'silver_listing_version')
+        rows:
+          - {city: paris, version: 2026-09-16, listing_id: 1, host_key: one}
+          - {city: paris, version: 2026-09-16, listing_id: 2, host_key: two}
+          - {city: paris, version: 2026-09-16, listing_id: 3, host_key: two}
+          - {city: paris, version: 2026-09-16, listing_id: 4, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 5, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 6, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 7, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 8, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 9, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 10, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 11, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 12, host_key: nine}
+          - {city: paris, version: 2026-09-16, listing_id: 13, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 14, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 15, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 16, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 17, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 18, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 19, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 20, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 21, host_key: ten}
+          - {city: paris, version: 2026-09-16, listing_id: 22, host_key: ten}
+    expect:
+      rows:
+        - {host_key: one, listings: 1, host_group: "1"}
+        - {host_key: two, listings: 2, host_group: "2 to 9"}
+        - {host_key: nine, listings: 9, host_group: "2 to 9"}
+        - {host_key: ten, listings: 10, host_group: "10 or more"}

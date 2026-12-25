@@ -7,7 +7,7 @@ airbnb_ten_cities:
       host: "{{ env_var('DBT_DATABRICKS_HOST') }}"
       http_path: "{{ env_var('DBT_DATABRICKS_HTTP_PATH') }}"
       catalog: "{{ env_var('DBT_DATABRICKS_CATALOG', 'workspace') }}"
-      schema: "{{ env_var('DBT_DATABRICKS_SCHEMA', 'airbnb') }}"
+      schema: "{{ env_var('DBT_DATABRICKS_SCHEMA', 'airbnb_gold') }}"
       auth_type: oauth
       client_id: "{{ env_var('DATABRICKS_CLIENT_ID') }}"
       client_secret: "{{ env_var('DBT_ENV_SECRET_DATABRICKS_CLIENT_SECRET') }}"

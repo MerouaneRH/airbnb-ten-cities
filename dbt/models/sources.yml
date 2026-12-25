@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: silver
+    description: Typed tables written by the PySpark job, city by city
+    schema: "{{ var('silver_schema') }}"
+    tables:
+      - name: silver_listing_version
+        description: One row per listing and version
+        data_tests:
+          - unique_combination:
+              arguments:
+                columns: [city, version, listing_id]
+      - name: silver_version_quality
+        description: One row per city and version, with the row counts and the completeness
+        data_tests:
+          - unique_combination:
+              arguments:
+                columns: [city, version]
+          - always_true:
+              name: every_source_row_is_loaded_or_rejected
+              arguments:
+                condition: >
+                  source_listings = valid_listings + rejected_listings
+                  and source_nights = valid_nights + rejected_nights
+      - name: silver_open_nights_month
+        description: One row per listing, version and month
+        data_tests:
+          - unique_combination:
+              arguments:
+                columns: [city, version, listing_id, month]
+          - always_true:
+              name: a_month_never_has_too_many_nights
+              arguments:
+                condition: nights <= day(last_day(month)) and open_nights <= nights
+      - name: silver_night_changes
+        description: One row per listing, version and month, compared with the previous usable version

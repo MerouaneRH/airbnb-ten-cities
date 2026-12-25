@@ -1,0 +1,249 @@
+version: 2
+
+models:
+  - name: mart_large_hosts_city
+    description: >
+      Who holds the listings: one row per city and version
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [city, version]
+      - always_true:
+          name: mart_large_hosts_city_shares_are_between_0_and_1
+          arguments:
+            condition: >
+              coalesce(share_large_hosts, 0) between 0 and 1
+              and coalesce(share_large_hosts_open, 0) between 0 and 1
+              and coalesce(share_large_hosts_active, 0) between 0 and 1
+              and coalesce(share_several_listings, 0) between 0 and 1
+              and coalesce(share_several_listings_open, 0) between 0 and 1
+    columns:
+      - name: city
+        data_type: string
+        description: "City"
+      - name: version
+        data_type: date
+        description: "Date of the version"
+      - name: version_month
+        data_type: string
+        description: "Month of the version, the same for the ten cities"
+      - name: status
+        data_type: string
+        description: "Completeness of the version"
+      - name: is_usable
+        data_type: boolean
+        description: "False when the version is incomplete: do not use it for a trend"
+      - name: listings
+        data_type: bigint
+        description: "All listings of the version"
+      - name: open_listings
+        data_type: bigint
+        description: "Listings with at least one open night in the next 365 days"
+      - name: active_listings
+        data_type: bigint
+        description: "Listings with at least one review in the last 12 months"
+      - name: share_large_hosts
+        data_type: double
+        description: "Share held by hosts with 10 listings or more in the city"
+      - name: share_large_hosts_open
+        data_type: double
+        description: "The same share, among open listings"
+      - name: share_large_hosts_active
+        data_type: double
+        description: "The same share, among active listings"
+      - name: share_several_listings
+        data_type: double
+        description: "Share held by hosts with 2 listings or more"
+      - name: share_several_listings_open
+        data_type: double
+        description: "The same share, among open listings"
+      - name: largest_host_listings
+        data_type: bigint
+        description: "Listings of the largest host"
+
+  - name: mart_large_hosts_neighbourhood
+    description: >
+      Who holds the listings: one row per neighbourhood and version
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [city, neighbourhood_group, neighbourhood, version]
+      - always_true:
+          name: mart_large_hosts_neighbourhood_shares_are_between_0_and_1
+          arguments:
+            condition: >
+              coalesce(share_large_hosts, 0) between 0 and 1
+              and coalesce(share_large_hosts_open, 0) between 0 and 1
+              and coalesce(share_large_hosts_active, 0) between 0 and 1
+              and coalesce(share_several_listings, 0) between 0 and 1
+              and coalesce(share_several_listings_open, 0) between 0 and 1
+    columns:
+      - name: city
+        data_type: string
+        description: "City"
+      - name: neighbourhood_group
+        data_type: string
+        description: "Borough or municipality, empty in some cities"
+      - name: neighbourhood
+        data_type: string
+        description: "Neighbourhood"
+      - name: version
+        data_type: date
+        description: "Date of the version"
+      - name: version_month
+        data_type: string
+        description: "Month of the version, the same for the ten cities"
+      - name: is_usable
+        data_type: boolean
+        description: "False when the version is incomplete: do not use it for a trend"
+      - name: listings
+        data_type: bigint
+        description: "All listings of the version"
+      - name: open_listings
+        data_type: bigint
+        description: "Listings with at least one open night in the next 365 days"
+      - name: active_listings
+        data_type: bigint
+        description: "Listings with at least one review in the last 12 months"
+      - name: share_large_hosts
+        data_type: double
+        description: "Share held by hosts with 10 listings or more in the city"
+      - name: share_large_hosts_open
+        data_type: double
+        description: "The same share, among open listings"
+      - name: share_large_hosts_active
+        data_type: double
+        description: "The same share, among active listings"
+      - name: share_several_listings
+        data_type: double
+        description: "Share held by hosts with 2 listings or more"
+      - name: share_several_listings_open
+        data_type: double
+        description: "The same share, among open listings"
+      - name: largest_host_listings
+        data_type: bigint
+        description: "Listings of the largest host"
+
+  - name: mart_open_nights_year
+    description: >
+      Are the homes open all year: active listings, one row per city, version and size of host
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [city, version, host_group]
+    columns:
+      - name: city
+        data_type: string
+        description: "City"
+      - name: version
+        data_type: date
+        description: "Date of the version"
+      - name: version_month
+        data_type: string
+        description: "Month of the version, the same for the ten cities"
+      - name: is_usable
+        data_type: boolean
+        description: "False when the version is incomplete: do not use it for a trend"
+      - name: host_group
+        data_type: string
+        description: "Size of the host: 1, 2 to 9, or 10 or more listings"
+      - name: active_listings
+        data_type: bigint
+        description: "Active listings"
+      - name: first_quartile_open_nights
+        data_type: double
+        description: "A quarter of the homes have fewer open nights"
+      - name: median_open_nights
+        data_type: double
+        description: "Half of the homes have fewer open nights"
+      - name: third_quartile_open_nights
+        data_type: double
+        description: "Three quarters of the homes have fewer open nights"
+
+  - name: mart_open_nights_month
+    description: >
+      Open nights by month: active listings, one row per city, version, size of host and month
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [city, version, host_group, month]
+      - always_true:
+          name: mart_open_nights_month_shares_are_between_0_and_1
+          arguments:
+            condition: >
+              coalesce(share_open, 0) between 0 and 1
+    columns:
+      - name: city
+        data_type: string
+        description: "City"
+      - name: version
+        data_type: date
+        description: "Date of the version"
+      - name: version_month
+        data_type: string
+        description: "Month of the version, the same for the ten cities"
+      - name: is_usable
+        data_type: boolean
+        description: "False when the version is incomplete: do not use it for a trend"
+      - name: host_group
+        data_type: string
+        description: "Size of the host: 1, 2 to 9, or 10 or more listings"
+      - name: month
+        data_type: date
+        description: "Month of the nights"
+      - name: is_full_month
+        data_type: boolean
+        description: "False for the first and last months, which are cut"
+      - name: active_listings
+        data_type: bigint
+        description: "Active listings"
+      - name: nights
+        data_type: bigint
+        description: "Nights in the calendars"
+      - name: open_nights
+        data_type: bigint
+        description: "Nights still open"
+      - name: share_open
+        data_type: double
+        description: "Open nights divided by nights"
+
+  - name: mart_night_changes
+    description: >
+      Nights open in the previous usable version and closed now: active listings, one row per city, version, size of host and month
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [city, version, host_group, month]
+      - always_true:
+          name: mart_night_changes_shares_are_between_0_and_1
+          arguments:
+            condition: >
+              coalesce(share_closed_since, 0) between 0 and 1
+    columns:
+      - name: city
+        data_type: string
+        description: "City"
+      - name: version
+        data_type: date
+        description: "Date of the version"
+      - name: previous_version
+        data_type: date
+        description: "Usable version compared with"
+      - name: host_group
+        data_type: string
+        description: "Size of the host: 1, 2 to 9, or 10 or more listings"
+      - name: month
+        data_type: date
+        description: "Month of the nights"
+      - name: active_listings
+        data_type: bigint
+        description: "Active listings compared"
+      - name: nights_open_before
+        data_type: bigint
+        description: "Nights open in the previous version"
+      - name: nights_closed_since
+        data_type: bigint
+        description: "Those that are closed now: booked, or blocked by the host"
+      - name: share_closed_since
+        data_type: double
+        description: "Closed now divided by open before"

@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: dim_version
+    description: One row per city and version of the data
+    columns:
+      - name: version_key
+        description: City and date of the version
+        data_tests: [unique, not_null]
+      - name: version_month
+        description: Month of the version, the same for the ten cities
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["2025-12", "2026-03", "2026-06", "2026-09"]
+      - name: status
+        description: >
+          complete, incomplete, or not verifiable for the first and last versions, which have no
+          neighbour to be compared with
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [complete, incomplete, not verifiable]
+      - name: is_usable
+        description: False when the version is incomplete
+      - name: missed_share
+        description: Share of the listings seen before and after this version, but absent from it
+      - name: previous_usable_version
+        description: Version used for the comparisons, empty for the first one
+
+  - name: dim_neighbourhood
+    description: One row per neighbourhood
+    columns:
+      - name: neighbourhood_key
+        description: City, group (borough or municipality) if there is one, and neighbourhood
+        data_tests: [unique, not_null]
+
+  - name: dim_listing
+    description: >
+      History of each listing: one row per period during which its host, licence, room type and
+      minimum stay have not changed
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [city, listing_id, valid_from]
+      - always_true:
+          name: a_period_ends_after_it_starts
+          arguments:
+            condition: valid_to is null or valid_to > valid_from
+    columns:
+      - name: listing_period_key
+        description: City, listing and first day of the period
+        data_tests: [unique, not_null]
+      - name: valid_from
+        description: First version that shows this state
+      - name: valid_to
+        description: First version that shows another state, empty for the current one
+      - name: is_current
+        description: True for the last known state
+      - name: last_seen_on
+        description: Last version that contains the listing
+      - name: host_key
+        description: Pseudonym of the host, the same in every version
+        data_tests: [not_null]
+      - name: license_kind
+        description: number, missing, or the words written by the host, such as an exemption
+      - name: license_key
+        description: Pseudonym of the registration number
+      - name: minimum_nights
+        description: Minimum stay. An empty value keeps the last known one
+
+unit_tests:
+  - name: a_new_period_starts_only_when_something_changes
+    description: >
+      Listing 1 keeps its state although March is missing and June has an empty minimum stay, then
+      changes host. Listing 2 changes and comes back: three periods.
+    model: dim_listing
+    given:
+      - input: source('silver', 'silver_listing_version')
+        rows:
+          - {city: paris, listing_id: 1, version: 2025-12-13, host_key: a, license_kind: missing, room_type: r, minimum_nights: 2}
+          - {city: paris, listing_id: 1, version: 2026-06-16, host_key: a, license_kind: missing, room_type: r, minimum_nights: null}
+          - {city: paris, listing_id: 1, version: 2026-09-16, host_key: b, license_kind: missing, room_type: r, minimum_nights: 2}
+          - {city: paris, listing_id: 2, version: 2025-12-13, host_key: c, license_kind: missing, room_type: r, minimum_nights: 1}
+          - {city: paris, listing_id: 2, version: 2026-03-21, host_key: c, license_kind: number, room_type: r, minimum_nights: 1}
+          - {city: paris, listing_id: 2, version: 2026-06-16, host_key: c, license_kind: missing, room_type: r, minimum_nights: 1}
+    expect:
+      rows:
+        - {listing_id: 1, valid_from: 2025-12-13, valid_to: 2026-09-16, is_current: false, last_seen_on: 2026-09-16, host_key: a, minimum_nights: 2}
+        - {listing_id: 1, valid_from: 2026-09-16, valid_to: null, is_current: true, last_seen_on: 2026-09-16, host_key: b, minimum_nights: 2}
+        - {listing_id: 2, valid_from: 2025-12-13, valid_to: 2026-03-21, is_current: false, last_seen_on: 2026-06-16, host_key: c, minimum_nights: 1}
+        - {listing_id: 2, valid_from: 2026-03-21, valid_to: 2026-06-16, is_current: false, last_seen_on: 2026-06-16, host_key: c, minimum_nights: 1}
+        - {listing_id: 2, valid_from: 2026-06-16, valid_to: null, is_current: true, last_seen_on: 2026-06-16, host_key: c, minimum_nights: 1}
+
+  - name: an_incomplete_version_is_never_the_previous_one
+    model: dim_version
+    given:
+      - input: source('silver', 'silver_version_quality')
+        rows:
+          - {city: paris, version: 2025-12-13, status: not verifiable}
+          - {city: paris, version: 2026-03-21, status: incomplete}
+          - {city: paris, version: 2026-06-16, status: complete}
+    expect:
+      rows:
+        - {version: 2025-12-13, is_usable: true, previous_usable_version: null}
+        - {version: 2026-03-21, is_usable: false, previous_usable_version: 2025-12-13}
+        - {version: 2026-06-16, is_usable: true, previous_usable_version: 2025-12-13}

@@ -3,6 +3,7 @@ version: "0.1.0"
 profile: airbnb_ten_cities
 
 model-paths: ["models"]
+macro-paths: ["macros"]
 test-paths: ["tests"]
 target-path: target
 clean-targets: ["target", "dbt_packages"]
@@ -10,6 +11,17 @@ clean-targets: ["target", "dbt_packages"]
 flags:
   send_anonymous_usage_stats: false
 
+vars:
+  silver_schema: airbnb
+
 models:
   airbnb_ten_cities:
     +materialized: table
+    # Descriptions become comments, visible in the Databricks catalog
+    +persist_docs:
+      relation: true
+      columns: true
+    marts:
+      # The public page reads these tables: a changed column stops the build
+      +contract:
+        enforced: true

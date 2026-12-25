@@ -23,6 +23,14 @@ resources:
         - principal: account users
           privileges: [USE_SCHEMA, SELECT, READ_VOLUME]
 
+    # Final tables, written by dbt
+    gold:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}_gold
+      grants:
+        - principal: account users
+          privileges: [USE_SCHEMA, SELECT]
+
   volumes:
     landing:
       catalog_name: ${var.catalog}
