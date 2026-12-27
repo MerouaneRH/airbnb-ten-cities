@@ -47,7 +47,9 @@ TEXT = {
         "nights_caption": "Nuits encore ouvertes sur les 365 prochaines, en septembre 2026. "
         "Valeur médiane des annonces qui ont reçu un avis dans l'année.",
         "nights_change": "L'écart est le plus grand à {widest} : {single} nuits pour un hôte qui a "
-        "une seule annonce, {large} pour un gros hôte. Il s'inverse à {reversed}.",
+        "une seule annonce, {large} pour un gros hôte.",
+        "nights_narrowest": "Il est le plus faible à {city} : {single} contre {large}.",
+        "nights_reversed": "Il s'inverse à {cities}.",
         "nights": "nuits",
         "city_title": "Une ville de près",
         "city": "Ville",
@@ -77,6 +79,9 @@ TEXT = {
   annonce sur trois n'en a aucune.
 - **Nuit fermée :** réservée ou bloquée. Rien ici ne mesure des réservations.
 - **Mars 2026 :** version incomplète à {incomplete}. Elle ne sert à aucune comparaison.
+- **Septembre 2026 :** pour 2\u00a0% des annonces, surtout à Madrid et à Barcelone, la source se
+  contredit : son résumé n'annonce presque aucune nuit ouverte, son calendrier en montre. Cette page
+  compte toujours les nuits dans les calendriers.
 - **Prix :** absents de décembre, puis relevés pour des dates de séjour différentes. Aucune
   tendance de prix n'est donc publiée.
 """,
@@ -99,7 +104,9 @@ TEXT = {
         "nights_caption": "Nights still open in the next 365, in September 2026. Median of the "
         "listings reviewed in the last year.",
         "nights_change": "The gap is widest in {widest}: {single} nights for a host with a single "
-        "listing, {large} for a large host. It is reversed in {reversed}.",
+        "listing, {large} for a large host.",
+        "nights_narrowest": "It is narrowest in {city}: {single} against {large}.",
+        "nights_reversed": "It is reversed in {cities}.",
         "nights": "nights",
         "city_title": "One city up close",
         "city": "City",
@@ -129,6 +136,9 @@ TEXT = {
   three has none.
 - **Closed night:** booked or blocked. Nothing here measures bookings.
 - **March 2026:** incomplete in {incomplete}. It is not used for any comparison.
+- **September 2026:** for 2% of the listings, mostly in Madrid and Barcelona, the source contradicts
+  itself: its summary gives almost no open night, its calendar shows some. This page always counts
+  the nights in the calendars.
 - **Prices:** absent in December, then collected for different stay dates. No price trend is
   published.
 """,

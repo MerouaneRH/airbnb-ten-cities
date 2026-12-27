@@ -42,6 +42,20 @@ def test_the_exported_files_hold_totals_only():
     assert files["neighbourhoods"]["open_listings"].min() >= 30
 
 
+def test_the_year_and_the_months_tell_the_same_story():
+    """The yearly figures once showed large hosts behind in Madrid, and ahead in every month."""
+    year = pd.read_csv(APP / "data" / "open_nights_year.csv", dtype={"host_group": str})
+    year = year[year["version_month"] == "2026-09"]
+    year = year.pivot(index="city", columns="host_group", values="median_open_nights")
+    months = pd.read_csv(APP / "data" / "open_nights_month.csv", dtype={"host_group": str})
+    months = months.pivot_table(index="city", columns="host_group", values="share_open")
+
+    for city in CITIES:
+        year_gap = year.loc[city, "10 or more"] - year.loc[city, "1"]
+        month_gap = months.loc[city, "10 or more"] - months.loc[city, "1"]
+        assert year_gap * month_gap > 0, city
+
+
 def test_the_sentence_about_dormant_listings_of_paris_is_true():
     cities = pd.read_csv(APP / "data" / "cities.csv")
     paris = cities[(cities["city"] == "paris") & (cities["version_month"] == "2026-09")].iloc[0]

@@ -31,7 +31,7 @@ Measured on 2026-12-24 on the Paris files. The other nine cities are not measure
 | Measure | Result | Consequence |
 |---|---|---|
 | Listings seen in December and June, missing in March | 37,373 | March is incomplete: flagged, and left out of openings and closures |
-| Apparent closures from December to March | 47,716 | false signal; the completeness check comes before any trend |
+| Apparent closures from December to March | 47,716, of which 37,694 came back in June or September | false signal for these at least; the completeness check comes before any trend |
 | Listings gone between December and September | 16,763 of 82,045 (20%) | real turnover, worth a history |
 | Changes from June to September | 432 hosts, 1,940 licences, 10,250 minimum stays | these columns justify a type 2 history |
 | Price | absent in December, then a quote for a stay of 1 to 30 nights at varying dates | no price trend in this project |
@@ -64,7 +64,7 @@ once, not to scrape the site and not to republish the data
 ```text
 files.yml -> Step Functions -> Lambda (one per file) -> S3
 S3 -> GitHub Actions -> Databricks volume -> PySpark (bronze, silver) -> dbt (gold)
-gold -> small exported file -> Streamlit
+gold -> small exported files -> Streamlit
 ```
 
 | Tool | Role | Why |
@@ -75,7 +75,7 @@ gold -> small exported file -> Streamlit
 | GitHub Actions | tests, deployment, copy from S3 to Databricks | Databricks Free Edition has no confirmed access to a personal bucket; AWS access uses short-lived credentials, no stored key |
 | PySpark and Delta on Databricks | types, rejects, completeness, comparison of calendars night by night | 468.7 million rows |
 | dbt on Databricks | star schema, type 2 history, tests | |
-| Streamlit | public page | reads one small file, stays online without AWS |
+| Streamlit | public page | reads five small files, stays online without AWS |
 
 Airflow, Kafka and Snowflake are already used in other projects. There is no daily schedule, because
 the source changes every three months.
@@ -176,28 +176,30 @@ used to compare nights. The first and last versions cannot be checked this way: 
 December and June. A third of the September listings have no open night at all. The share of large hosts is
 therefore given twice: among all listings, and among those with at least one open night.
 
-**The answer of Paris is not the answer of the ten cities.** September 2026, *open* means at least one
-open night, nights are medians of active listings:
+**The answer of Paris is not the answer of the ten cities.** The gap goes from 20 nights in Rome to 224 in
+Amsterdam. September 2026, *open* means at least one open night, nights are medians of active listings. These
+figures were corrected on 2026-12-27, see below:
 
 | City | Large hosts, all listings | Large hosts, open listings | Open nights, large hosts | Open nights, single listing |
 |---|---|---|---|---|
-| Barcelona | 48.9% | 50.7% | 214 | 219 |
-| Madrid | 40.8% | 42.3% | 170 | 207 |
+| Barcelona | 48.9% | 52.4% | 283 | 219 |
+| Madrid | 40.8% | 43.7% | 269 | 208 |
 | Athens | 38.9% | 39.3% | 317 | 267 |
-| Lisbon | 35.0% | 34.2% | 298 | 261 |
+| Lisbon | 35.0% | 34.1% | 298 | 261 |
 | New York City | 27.0% | 31.8% | 271 | 223 |
-| London | 24.6% | 31.1% | 245 | 142 |
-| Paris | 18.4% | 24.5% | 274 | 85 |
-| Berlin | 15.7% | 20.9% | 309 | 98 |
-| Rome | 18.8% | 19.1% | 259 | 245 |
-| Amsterdam | 3.0% | 3.9% | 195 | 39 |
+| London | 24.6% | 30.9% | 246 | 142 |
+| Paris | 18.4% | 24.2% | 274 | 85 |
+| Berlin | 15.7% | 20.6% | 309 | 98 |
+| Rome | 18.8% | 18.9% | 265 | 245 |
+| Amsterdam | 3.0% | 4.4% | 263 | 39 |
 
 **Known defect of the source.** In Paris in September, 788 listings have a calendar of 366 to 370 nights:
 two readings a few days apart were merged. For 737 of them the two source files disagree on the open nights.
+The other cities were not checked at that time. They should have been: see the correction of 2026-12-27.
 
 ### Phase 5 result
 
-`dbt build` creates 11 models and runs 42 data tests and 3 unit tests in about two minutes.
+`dbt build` creates 11 models and runs 43 data tests and 4 unit tests in about two minutes.
 
 - `dim_listing` holds 608,395 periods for 437,059 listings. On the Paris version of September it finds 432 new
   hosts, 103 new room types and 1,940 new licences, as the separate calculation did.
@@ -207,9 +209,31 @@ two readings a few days apart were merged. For 737 of them the two source files 
   skipped and the published figures did not move.
 - The five result tables have a contract: a renamed or retyped column stops the build.
 
-Share of the open listings held by large hosts, December 2025 to September 2026: up in Lisbon (+3.4 points),
-Athens (+3.2), Rome (+2.9), Paris (+2.7) and London (+1.6); down in Barcelona (-4.0) and New York City (-1.2);
-almost stable in Madrid, Berlin and Amsterdam.
+Share of the open listings held by large hosts, December 2025 to September 2026: up in Lisbon (+3.3 points),
+Athens (+3.2), Rome (+2.7), Paris (+2.4) and London (+1.5); down in Barcelona (-2.3) and New York City (-1.2);
+less than one point in Madrid, Berlin and Amsterdam.
+
+### Correction of 2026-12-27
+
+From 2026-12-25 to 2026-12-27 the public page said that large hosts had fewer open nights than single-listing
+hosts in Madrid: 170 against 207. This was wrong. It came from the source and from a check that was missing.
+
+- The number of open nights is published twice: in a column of the listings file, and in the calendar. They are
+  equal in nearly every version: 680 differences in 944,870 rows. In September 2026 there are 7,979 differences in
+  337,959 rows, and 62% of them are in Madrid and Barcelona.
+- For these homes the listings file nearly always says 0. Their calendar shows 283 open nights (median). Only 41 of
+  them belong to a host with a single listing, so the comparison between the two groups was distorted.
+- Two charts of the page contradicted each other in Madrid: the months showed large hosts ahead, the year showed
+  them behind. This is how the error was found.
+
+Open nights and open listings are now counted in the calendars, in `fct_listing_version`. Large hosts have more
+open nights in the ten cities, and this holds if the 7,979 homes are left out instead. In Rome the gap is not
+stable: it was reversed in June (214 against 235). The share of large hosts moves by less than two points:
+Barcelona 52% instead of 51%, Madrid 44% instead of 42%, Paris 24% instead of 25%.
+
+Three safeguards were added: a unit test (the calendar wins), a dbt test (a new version where more than 2% of the
+listings differ stops the build), and a test of the page (the year and the months must tell the same story). The
+last one fails on the old figures.
 
 ## Risks
 

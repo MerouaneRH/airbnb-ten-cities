@@ -118,15 +118,22 @@ rows = pd.DataFrame(
 )
 groups = words["groups"]
 show(dumbbell(rows, (groups[SINGLE], groups[LARGE]), alt.Axis(tickCount=6)))
-widest = gap.index[0]
-st.markdown(
-    words["nights_change"].format(
-        widest=name[widest],
-        single=number(nights.loc[widest, SINGLE], language),
-        large=number(nights.loc[widest, LARGE], language),
-        reversed=enumerate_names([name[c] for c in gap[gap <= REVERSED_NIGHTS].index], language),
-    )
+widest, narrowest = gap.index[0], gap.index[-1]
+sentence = words["nights_change"].format(
+    widest=name[widest],
+    single=number(nights.loc[widest, SINGLE], language),
+    large=number(nights.loc[widest, LARGE], language),
 )
+if gap[narrowest] <= REVERSED_NIGHTS:
+    reversed_cities = [name[c] for c in gap[gap <= REVERSED_NIGHTS].index]
+    ending = words["nights_reversed"].format(cities=enumerate_names(reversed_cities, language))
+else:
+    ending = words["nights_narrowest"].format(
+        city=name[narrowest],
+        single=number(nights.loc[narrowest, SINGLE], language),
+        large=number(nights.loc[narrowest, LARGE], language),
+    )
+st.markdown(f"{sentence} {ending}")
 figures(
     pd.DataFrame(
         {
