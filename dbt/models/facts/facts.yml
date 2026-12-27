@@ -50,8 +50,12 @@ models:
       - name: is_carried_over
         description: Not found by this scrape, but still online. Copied from the previous one
       - name: is_open
-        description: At least one open night in the next 365 days
+        description: At least one open night in the next 365 days. Empty if the calendar is missing
         data_tests: [not_null]
+      - name: open_nights_365
+        description: Open nights in the next 365 days, counted in the calendar
+      - name: files_agree
+        description: The listings file gives the same number of open nights as the calendar
       - name: is_active
         description: At least one review in the last 12 months
         data_tests: [not_null]
@@ -96,3 +100,30 @@ unit_tests:
         - {host_key: two, listings: 2, host_group: "2 to 9"}
         - {host_key: nine, listings: 9, host_group: "2 to 9"}
         - {host_key: ten, listings: 10, host_group: "10 or more"}
+
+  - name: open_nights_come_from_the_calendar
+    description: >
+      Listing 1 has no open night in the listings file, but 30 in its calendar: the calendar wins.
+      Listing 2 is closed in both files.
+    model: fct_listing_version
+    given:
+      - input: source('silver', 'silver_listing_version')
+        rows:
+          - {city: madrid, version: 2026-09-17, listing_id: 1, host_key: a, open_nights_365: 0, reviews_last_year: 3}
+          - {city: madrid, version: 2026-09-17, listing_id: 2, host_key: a, open_nights_365: 0, reviews_last_year: 3}
+      - input: source('silver', 'silver_open_nights_month')
+        rows:
+          - {city: madrid, version: 2026-09-17, listing_id: 1, month: 2026-10-01, open_nights: 20}
+          - {city: madrid, version: 2026-09-17, listing_id: 1, month: 2026-11-01, open_nights: 10}
+          - {city: madrid, version: 2026-09-17, listing_id: 2, month: 2026-10-01, open_nights: 0}
+      - input: ref('fct_host_version')
+        rows:
+          - {version_key: "madrid|2026-09-17", host_key: a, host_group: "2 to 9", listings: 2}
+      - input: ref('dim_listing')
+        rows:
+          - {city: madrid, listing_id: 1, valid_from: 2026-09-17, valid_to: null}
+          - {city: madrid, listing_id: 2, valid_from: 2026-09-17, valid_to: null}
+    expect:
+      rows:
+        - {listing_id: 1, open_nights_365: 30, is_open: true, files_agree: false}
+        - {listing_id: 2, open_nights_365: 0, is_open: false, files_agree: true}
